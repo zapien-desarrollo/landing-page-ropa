@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Batista · Ropa de mujer de lino y algodón</title>
+  <meta name="description" content="Demo de tienda online de ropa de mujer hecha por Zapien: buscador de talle, medidas de cada prenda, colores, stock por talle, look completo, cuotas, envíos y asistente 24 hs." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#eeecef" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="inicio">
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+
+  <div class="demo-bar">
+    Tienda de demostración hecha por <a href="https://zapien-desarrollo.vercel.app" target="_blank" rel="noopener">Zapien</a>. Los productos no están a la venta.
+  </div>
+
+  <p class="promo-bar">Envío gratis desde $120.000. Primer cambio gratis, aunque no sea por talle.</p>
+
+  <header class="header">
+    <div class="header__inner">
+      <button class="icon-btn header__menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+      <a class="logo" href="index.html" aria-label="Batista, inicio">Batista</a>
+      <nav class="nav" id="menu" aria-label="Categorías">
+        <a href="index.html?cat=vestidos#tienda">Vestidos</a>
+        <a href="index.html?cat=camisas#tienda">Camisas y blusas</a>
+        <a href="index.html?cat=pantalones#tienda">Pantalones</a>
+        <a href="index.html?cat=abrigos#tienda">Abrigos</a>
+        <a class="nav__sale" href="index.html?cat=ofertas#tienda">Ofertas</a>
+      </nav>
+      <button class="icon-btn cart-btn" type="button" aria-label="Abrir carrito" data-open-cart>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart-btn__count" data-cart-count hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ===== HERO ===== -->
+    <section class="hero wrap">
+      <div class="hero__content">
+        <h1 class="hero__title">Lino y algodón que te dura más que una temporada.</h1>
+        <p class="hero__lead">Ropa de mujer cortada y cosida en un taller de Rosario. Talles del S al XXL, con las medidas de cada prenda a la vista para que aciertes la primera vez.</p>
+        <div class="hero__actions">
+          <a class="btn btn--dark" href="#nuevo">Ver lo nuevo</a>
+          <a class="btn btn--outline" href="#talle">Encontrá tu talle</a>
+        </div>
+      </div>
+      <!-- Dos fotos superpuestas, como un collage de revista -->
+      <div class="hero__collage">
+        <div class="hero__media hero__media--big" data-media data-name="Vestido Paraná puesto">
+          <img data-fallback src="images/banners/hero.webp" alt="Vestido Paraná de lino puesto" width="900" height="1200" fetchpriority="high" />
+        </div>
+        <figure class="hero__small">
+          <div class="hero__media" data-media data-name="Detalle del lino">
+            <img data-fallback src="images/banners/hero-detalle.webp" alt="" width="600" height="800" />
+          </div>
+          <figcaption>Vestido Paraná, lino lavado. Viene en arena, lila y oliva.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== CATEGORÍAS ===== -->
+    <section class="section wrap" aria-labelledby="cat-title">
+      <div class="section__head">
+        <h2 class="title" id="cat-title">Por prenda</h2>
+      </div>
+      <div class="cats" data-categorias></div>
+    </section>
+
+    <!-- ===== BUSCADOR DE TALLE ===== -->
+    <section class="section talle" id="talle" aria-labelledby="talle-title">
+      <div class="wrap talle__inner">
+        <div class="talle__text">
+          <h2 class="title" id="talle-title">Encontrá tu talle en 20 segundos</h2>
+          <p>Medí tu busto y tu cadera con un centímetro, sobre una remera fina. Te decimos qué talle pedir en Batista.</p>
+        </div>
+        <div class="finder" data-finder>
+          <div class="finder__inputs">
+            <div class="finder__input">
+              <p>Busto</p>
+              <div>
+                <button type="button" data-key="busto" data-step="-2" aria-label="Restar 2 cm de busto">−</button>
+                <output data-val="busto" aria-live="polite"></output>
+                <button type="button" data-key="busto" data-step="2" aria-label="Sumar 2 cm de busto">+</button>
+              </div>
+            </div>
+            <div class="finder__input">
+              <p>Cadera</p>
+              <div>
+                <button type="button" data-key="cadera" data-step="-2" aria-label="Restar 2 cm de cadera">−</button>
+                <output data-val="cadera" aria-live="polite"></output>
+                <button type="button" data-key="cadera" data-step="2" aria-label="Sumar 2 cm de cadera">+</button>
+              </div>
+            </div>
+          </div>
+          <ol class="finder__sizes"></ol>
+          <p class="finder__result" data-finder-result aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NUEVO ===== -->
+    <section class="section wrap" id="nuevo" aria-labelledby="top-title">
+      <div class="section__head">
+        <h2 class="title" id="top-title">Lo nuevo de esta semana</h2>
+        <a class="link-arrow" href="#tienda">Ver las 12 prendas</a>
+      </div>
+      <div class="grid" data-destacados></div>
+    </section>
+
+    <!-- ===== COMPRÁ EL LOOK ===== -->
+    <section class="section section--soft" aria-labelledby="look-title">
+      <div class="wrap look">
+        <div class="look__media" data-media data-name="Look completo">
+          <img data-fallback src="images/banners/look.webp" alt="Camisa Delta, pantalón Isla y chaleco Totora puestos" width="900" height="1125" loading="lazy" />
+        </div>
+        <div class="look__text">
+          <h2 class="title" id="look-title">Comprá el look entero</h2>
+          <p>Las tres prendas de la foto, en tu talle. Llevando el look completo tenés 10% menos, se descuenta solo en el carrito.</p>
+          <ul class="look__list" data-look-list></ul>
+          <div class="look__buy">
+            <p class="look__price" data-look-price></p>
+            <label class="select">
+              <span>Talle</span>
+              <select data-look-size>
+                <option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option>
+              </select>
+            </label>
+            <button type="button" class="btn btn--dark" data-look-add>Agregar las 3 prendas</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TIENDA ===== -->
+    <section class="section wrap" id="tienda" aria-labelledby="shop-title">
+      <div class="section__head">
+        <h2 class="title" id="shop-title">Toda la ropa</h2>
+        <p class="shop__count" data-count aria-live="polite"></p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filtrar productos">
+        <div class="chips" data-filter-cat>
+          <button type="button" class="chip is-active" data-value="">Todo</button>
+          <button type="button" class="chip" data-value="vestidos">Vestidos</button>
+          <button type="button" class="chip" data-value="camisas">Camisas y blusas</button>
+          <button type="button" class="chip" data-value="pantalones">Pantalones</button>
+          <button type="button" class="chip" data-value="abrigos">Abrigos</button>
+          <button type="button" class="chip chip--sale" data-value="ofertas">Ofertas</button>
+        </div>
+        <div class="filters__selects">
+          <label class="select">
+            <span>Ordenar</span>
+            <select data-filter-orden>
+              <option value="">Destacados</option>
+              <option value="precio-asc">Menor precio</option>
+              <option value="precio-desc">Mayor precio</option>
+              <option value="nombre">A a Z</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="grid" data-catalogo></div>
+      <p class="empty" data-empty hidden>No hay prendas con esos filtros. <button type="button" class="link-btn" data-clear>Ver todo</button></p>
+    </section>
+
+    <!-- ===== BENEFICIOS ===== -->
+    <section class="perks" aria-label="Por qué comprar en Batista">
+      <ul class="perks__list wrap">
+        <li><h3>Primer cambio gratis</h3><p>30 días para cambiar, aunque no sea por talle. Lo retiramos de tu casa.</p></li>
+        <li><h3>6 cuotas sin interés</h3><p>Con Mercado Pago o tarjeta, y 10 % menos pagando por transferencia.</p></li>
+        <li><h3>Hecho en Rosario</h3><p>Cortamos y cosemos en tandas chicas, así no queda ropa sin vender.</p></li>
+      </ul>
+    </section>
+
+    <!-- ===== RESEÑAS ===== -->
+    <section class="section wrap" aria-labelledby="rev-title">
+      <div class="section__head">
+        <h2 class="title" id="rev-title">Lo que cuentan las que ya la usan</h2>
+      </div>
+      <ul class="reviews">
+        <li class="review">
+          <p class="review__stars" aria-label="5 de 5 estrellas">★★★★★</p>
+          <p>"Siempre dudo entre M y L. Puse mis medidas en el buscador, me dijo M por el lazo y me quedó perfecto."</p>
+          <p class="review__who">Lucía, Vestido Paraná</p>
+        </li>
+        <li class="review">
+          <p class="review__stars" aria-label="5 de 5 estrellas">★★★★★</p>
+          <p>"Compré el look entero con el descuento. El lino es suave de verdad y no se achicó en el lavarropas."</p>
+          <p class="review__who">Carla, Camisa Delta</p>
+        </li>
+        <li class="review">
+          <p class="review__stars" aria-label="4 de 5 estrellas">★★★★☆</p>
+          <p>"Lo cambié por otro color y me lo retiraron de casa sin cargo. Tardó 5 días en llegar a Neuquén."</p>
+          <p class="review__who">Valeria, Pantalón Ancho Isla</p>
+        </li>
+      </ul>
+      <p class="reviews__note">Reseñas de ejemplo.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner wrap">
+      <div>
+        <p class="logo">Batista</p>
+        <p class="footer__text">Ropa de mujer de lino y algodón, cortada y cosida en Rosario.</p>
+      </div>
+      <div>
+        <h3>Ayuda</h3>
+        <ul>
+          <li><button type="button" class="link-btn" data-open-chat>Hablar con el asistente</button></li>
+          <li><a href="#" data-demo>Envíos y entregas</a></li>
+          <li><a href="#" data-demo>Cambios y devoluciones</a></li>
+          <li><a href="#" data-demo>Tabla de talles</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Medios de pago</h3>
+        <ul class="pay-list">
+          <li>Mercado Pago</li>
+          <li>Tarjetas de crédito y débito</li>
+          <li>Transferencia (10 % off)</li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__credit wrap">Demo de tienda online hecha por <a href="https://zapien-desarrollo.vercel.app" target="_blank" rel="noopener">Zapien</a>. Batista es una marca ficticia.</p>
+  </footer>
+
+  <!-- Carrito, asistente y aviso de demo (los arma main.js) -->
+  <div data-shell></div>
+
+  <script src="data.js" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>
