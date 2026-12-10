@@ -37,9 +37,12 @@ npx serve .
 
 Las prendas y la tabla de talles se cargan en `data.js`.
 
+Los links del menú y de las categorías (`index.html?cat=…#tienda`) filtran la tienda sin recargar
+la página y bajan directo a ella; desde la ficha, al llegar al inicio aparece directo en la tienda.
+
 ## Imágenes
 
-Todavía no hay fotos: mientras falta una, la tienda muestra un recuadro con el nombre. Van en:
+Fotos generadas con Higgsfield (Marketing Studio). Si falta una, la tienda muestra un recuadro con el nombre. Van en:
 
 - `images/productos/<id>.webp`, con el `id` de cada prenda de `data.js` (verticales 3:4, ~900×1200).
 - `images/categorias/<id>.webp`, una por categoría (vestidos, camisas, pantalones, abrigos; 4:5).
